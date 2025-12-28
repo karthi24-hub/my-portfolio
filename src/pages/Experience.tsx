@@ -4,19 +4,40 @@ import { Calendar, MapPin, Award, Users } from 'lucide-react';
 const Experience: React.FC = () => {
   const experiences = [
     {
-      title: 'Freelance AI Trainer',
+      title: 'Freelance AI Systems Engineer (RAG & Agentic AI) & Web Developer',
       company: 'Self-Employed',
-      location: 'Tamil Nadu, India',
-      period: 'Sep 2024 – Present',
+      location: 'Tamil Nadu / Remote',
+      period: 'Jul 2025 – Present',
       type: 'Freelancer',
-      description: 'Conducted hands-on AI/ML training sessions and workshops for students from various engineering colleges.',
+      description: 'Hands-on system building focusing on Retrieval-Augmented Generation (RAG), agentic workflows, and production-ready AI services. Also perform freelance web development as a side tech (static & dynamic sites using React and TypeScript; basic backend when needed).',
       achievements: [
-        'Trained 500+ students on Python, ML, and Computer Vision fundamentals',
-        'Designed and delivered a 1-week AI bootcamp with real-world projects',
-        'Mentored students on building their first ML and CV applications',
+        'Designed and implemented Retrieval-Augmented Generation (RAG) systems using embeddings and vector databases',
+        'Built context-aware AI assistants with document ingestion, chunking, retrieval, and grounded responses',
+        'Developed backend AI services in Python (Flask/FastAPI) integrating LLMs with retrieval pipelines',
+        'Implemented memory and context management for multi-turn conversations',
+        'Experimented with prompt strategies, retrieval tuning, and hallucination reduction',
+        'Delivered AI prototypes and internal tools for knowledge search and automation use cases',
+        'Built static and dynamic websites using React and TypeScript, adding simple backends when required',
       ],
-      technologies: ['Python', 'Scikit-learn', 'OpenCV', 'Streamlit'],
-      gradient: 'from-violet-600 to-purple-700',
+      technologies: ['Python', 'Flask', 'FastAPI', 'LangChain', 'Pinecone', 'Weaviate', 'Postgres', 'React', 'TypeScript', 'Vite', 'Tailwind CSS'],
+      gradient: 'from-indigo-600 to-blue-600',
+    },
+
+
+    {
+      title: 'AI Engineer',
+      company: 'Marchelo Tech',
+      location: 'Trichy, India',
+      period: 'Jul 2024 – Mar 2025',
+      type: 'Full-time',
+      description: 'Worked as an AI Engineer focusing on development and teaching: implemented algorithms and agentic prototypes; taught and mentored colleagues in NumPy, Pandas, and scikit-learn. Collaborated on internal AI projects and prototyping.',
+      achievements: [
+        'Developed AI algorithms and agentic prototypes for internal projects',
+        'Delivered workshops and mentored team members in NumPy, Pandas, and scikit-learn',
+        'Implemented data pipelines and model evaluation workflows supporting production prototypes',
+      ],
+      technologies: ['Python', 'NumPy', 'Pandas', 'scikit-learn', 'Docker'],
+      gradient: 'from-teal-600 to-indigo-600',
     },
     {
       title: 'Automation Intern (AMR)',
