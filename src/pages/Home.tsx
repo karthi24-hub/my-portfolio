@@ -244,7 +244,7 @@ const Home: React.FC = () => {
             {[
               { Icon: Github, href: 'https://github.com/karthi24-hub', label: 'GitHub' },
               { Icon: Linkedin, href: 'https://www.linkedin.com/in/karthikeyan-aiml/', label: 'LinkedIn' },
-              { Icon: Mail, href: 'mailto:karthikeyan@gmail.com', label: 'Email' },
+              { Icon: Mail, href: 'mailto:karthi.ai369@gmail.com', label: 'Email' },
             ].map(({ Icon, href, label }) => (
               <a
                 key={label}
