@@ -1,132 +1,135 @@
-import React, { useEffect } from 'react';
-import {
-  Code, Database, Cpu, Zap, BrainCircuit, Sparkles,
-  Workflow, PlugZap, ServerCog, Mic2, Layers, Globe, Cloud
-} from 'lucide-react';
+import React from 'react';
+import { Cpu, Database, Layers, Code, Zap, Globe, Shield, Terminal, MessageSquare, Workflow } from 'lucide-react';
 
-const Technologies: React.FC = () => {
-  const techCategories = [
+const Tools: React.FC = () => {
+  const stack = [
     {
-      title: 'Agentic AI & Autonomy',
-      icon: <BrainCircuit className="h-8 w-8" />,
-      gradient: 'from-blue-500 to-indigo-600',
-      technologies: ['Autonomous Agents', 'LangGraph', 'AutoGPT', 'ReAct Prompting', 'Tool Use', 'Prompt Engineering', 'RAG Pipelines', 'Multimodal AI'],
+      category: 'Core AI / ML',
+      icon: <Cpu size={20} />,
+      tools: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'HuggingFace', 'OpenAI API']
     },
     {
-      title: 'LLMs & Generative AI',
-      icon: <Sparkles className="h-8 w-8" />,
-      gradient: 'from-purple-500 to-pink-600',
-      technologies: ['GPT-4 & GPT-3.5', 'Claude 3.5 Sonnet', 'Gemini 1.5 Pro', 'Llama 3 (Meta)', 'OpenRouter', 'Hugging Face', 'OpenAI APIs'],
+      category: 'RAG & Orchestration',
+      icon: <Layers size={20} />,
+      tools: ['LangChain', 'LlamaIndex', 'LangGraph', 'Agentic Workflows', 'Semantic Chunking']
     },
     {
-      title: 'AI Audio & Voice',
-      icon: <Mic2 className="h-8 w-8" />,
-      gradient: 'from-rose-500 to-orange-500',
-      technologies: ['ElevenLabs', 'OpenAI Whisper', 'Sunno AI', 'Bark', 'Voice Cloning'],
+      category: 'Vector Databases',
+      icon: <Database size={20} />,
+      tools: ['Pinecone', 'ChromaDB', 'Milvus', 'Weaviate']
     },
     {
-      title: 'Orchestration & Workflow',
-      icon: <Workflow className="h-8 w-8" />,
-      gradient: 'from-cyan-500 to-blue-500',
-      technologies: ['n8n (Advanced)', 'LangChain', 'FlowiseAI', 'Zapier', 'Make.com', 'Workflow Automation'],
-    },
-    {
-      title: 'Data & Vector Stores',
-      icon: <Layers className="h-8 w-8" />,
-      gradient: 'from-teal-500 to-emerald-600',
-      technologies: ['Pinecone', 'Weaviate', 'ChromaDB', 'PostgreSQL (pgvector)', 'MongoDB', 'MySQL', 'SQLite', 'Firebase'],
-    },
-    {
-      title: 'Backend & APIs',
-      icon: <ServerCog className="h-8 w-8" />,
-      gradient: 'from-slate-600 to-slate-900',
-      technologies: ['FastAPI (Python)', 'Flask', 'Node.js', 'Webhooks', 'RESTful APIs', 'Async Processing', 'Python'],
-    },
-    {
-      title: 'Frontend & Experience',
-      icon: <Globe className="h-8 w-8" />,
-      gradient: 'from-indigo-500 to-blue-500',
-      technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'GSAP', 'Framer Motion'],
-    },
-    {
-      title: 'Machine Learning Core',
-      icon: <Cpu className="h-8 w-8" />,
-      gradient: 'from-amber-500 to-orange-600',
-      technologies: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'XGBoost', 'Pandas', 'Computer Vision', 'Deep Learning', 'OpenCV'],
-    },
-    {
-      title: 'Deployment & DevOps',
-      icon: <Cloud className="h-8 w-8" />,
-      gradient: 'from-indigo-600 to-sky-500',
-      technologies: ['Docker', 'AWS', 'Linux', 'Git', 'GitHub', 'CI/CD Pipelines'],
+      category: 'Full Stack & Deployment',
+      icon: <Globe size={20} />,
+      tools: ['Next.js', 'FastAPI', 'Docker', 'AWS Bedrock', 'Vercel']
     }
   ];
 
-  useEffect(() => {
-    // Keeping static for high reliability across browsers/devices
-  }, []);
+  const workflows = [
+    {
+      title: 'Multimodal RAG Pipelines',
+      description: 'End-to-end data ingestion, semantic embedding, and real-time retrieval optimization.',
+      icon: <Workflow size={18} />
+    },
+    {
+      title: 'Agentic Problem Solving',
+      description: 'Designing autonomous agents with loop-based reasoning and tool-calling capabilities.',
+      icon: <Terminal size={18} />
+    },
+    {
+      title: 'Empathetic AI Design',
+      description: 'Focusing on human-centered AI interfaces with strict safety and guardrail implementations.',
+      icon: <MessageSquare size={18} />
+    }
+  ];
 
   return (
-    <section id="technologies" className="py-32 relative bg-slate-950">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div className="text-center mb-24">
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="gradient-text">Tech Ecosystem</span>
-          </h2>
-          <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            A power-stack built for scale, intelligence, and autonomous operations.
-          </p>
-        </div>
+    <section id="technologies" className="section-pad" style={{ background: 'var(--bg-secondary)' }}>
+      <div className="container-xl">
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '4rem', alignItems: 'start' }}>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-          {techCategories.map((category, index) => (
-            <div
-              key={index}
-              className="group glass-card rounded-3xl p-8 hover:bg-slate-900/60 transition-all duration-500 border border-slate-800/50 hover:border-blue-500/30"
-            >
-              <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${category.gradient} flex items-center justify-center text-white mb-6 group-hover:scale-110 group-hover:-rotate-3 transition-transform duration-500 shadow-lg`}>
-                {category.icon}
-              </div>
+          {/* Left: Engineering Stack */}
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+              <span style={{ width: '40px', height: '1px', background: 'var(--accent-gold)' }}></span>
+              <span className="text-caption">The Stack</span>
+            </div>
+            <h2 className="text-headline" style={{ marginBottom: '3rem' }}>
+              Built for <span style={{ color: 'var(--accent-gold)' }}>Intelligence</span>.
+            </h2>
 
-              <h3 className="text-lg font-bold mb-6 text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight">
-                {category.title}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+              {stack.map((item, idx) => (
+                <div key={idx} style={{
+                  background: 'white',
+                  padding: '1.5rem',
+                  borderRadius: '16px',
+                  border: '1px solid var(--border-subtle)',
+                  boxShadow: 'var(--shadow-sm)'
+                }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                    <div style={{ color: 'var(--accent-warm)' }}>{item.icon}</div>
+                    <h3 style={{ fontSize: '1rem', fontWeight: 600 }}>{item.category}</h3>
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+                    {item.tools.map((tool, tIdx) => (
+                      <span key={tIdx} className="pill" style={{ fontSize: '0.7rem' }}>{tool}</span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Right: Methodology / Vision */}
+          <div style={{ paddingTop: '2rem' }}>
+            <div style={{ background: 'var(--bg-tertiary)', padding: '3rem', borderRadius: '32px', position: 'relative', overflow: 'hidden' }}>
+              {/* Decorative accent */}
+              <div style={{
+                position: 'absolute', top: '-20%', right: '-20%', width: '200px', height: '200px',
+                background: 'rgba(201,169,110,0.1)', borderRadius: '50%', filter: 'blur(40px)'
+              }}></div>
+
+              <h3 className="text-title" style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '0.75rem' }}>
+                <Zap size={20} style={{ color: 'var(--accent-gold)' }} /> Modern Architecture
               </h3>
 
-              <div className="flex flex-wrap gap-2">
-                {category.technologies.map((tech, techIndex) => (
-                  <div
-                    key={techIndex}
-                    className="px-3 py-1.5 bg-slate-900/80 border border-slate-800 rounded-lg text-[11px] font-bold text-slate-400 group-hover:text-slate-200 transition-colors cursor-default"
-                  >
-                    {tech}
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
+                {workflows.map((flow, idx) => (
+                  <div key={idx} style={{ display: 'flex', gap: '1.25rem' }}>
+                    <div style={{
+                      width: '40px', height: '40px', borderRadius: '10px', background: 'white',
+                      display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
+                      color: 'var(--text-primary)', border: '1px solid var(--border-subtle)'
+                    }}>
+                      {flow.icon}
+                    </div>
+                    <div>
+                      <h4 style={{ fontSize: '0.95rem', fontWeight: 600, marginBottom: '0.5rem' }}>{flow.title}</h4>
+                      <p className="text-body" style={{ fontSize: '0.88rem', color: 'var(--text-muted)' }}>{flow.description}</p>
+                    </div>
                   </div>
                 ))}
               </div>
-            </div>
-          ))}
-        </div>
 
-        {/* Industrial Stats */}
-        <div className="mt-32 stats-container grid grid-cols-2 lg:grid-cols-4 gap-12 border-t border-slate-800 pt-16">
-          {[
-            { number: 'AI Agents', label: 'Architecture Specialist' },
-            { number: 'RAG', label: 'Pipeline Optimization' },
-            { number: 'LLMOps', label: 'Production Ready' },
-            { number: 'Robotics', label: 'Edge Computing' },
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-3xl font-black gradient-text mb-2 uppercase tracking-tighter">
-                {stat.number}
-              </div>
-              <div className="text-slate-500 uppercase tracking-widest text-[10px] font-black">
-                {stat.label}
+              <div style={{
+                marginTop: '3.5rem',
+                padding: '1.5rem',
+                border: '1px dashed var(--accent-warm)',
+                borderRadius: '16px',
+                textAlign: 'center'
+              }}>
+                <p className="font-mono" style={{ fontSize: '0.8rem', color: 'var(--accent-warm)' }}>
+                  {`// optimizing for semantic density...`}
+                </p>
               </div>
             </div>
-          ))}
+          </div>
+
         </div>
       </div>
     </section>
   );
 };
 
-export default Technologies;
+export default Tools;

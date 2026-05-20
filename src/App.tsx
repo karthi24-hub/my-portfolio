@@ -6,18 +6,14 @@ import Projects from './pages/Projects';
 import Technologies from './pages/Technologies';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
-import FloatingButton from './components/FloatingButton';
-import AnimatedBackground from './components/AnimatedBackground';
-import { useDarkMode } from './hooks/useDarkMode';
 
 function App() {
-  const [darkMode, setDarkMode] = useDarkMode();
   const [activeSection, setActiveSection] = useState('home');
 
   useEffect(() => {
     const handleScroll = () => {
       const sections = ['home', 'projects', 'technologies', 'experience', 'contact'];
-      const scrollPosition = window.scrollY + 100;
+      const scrollPosition = window.scrollY + 300;
 
       for (const section of sections) {
         const element = document.getElementById(section);
@@ -31,41 +27,52 @@ function App() {
       }
     };
 
-    window.addEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   const scrollToSection = (sectionId: string) => {
     const element = document.getElementById(sectionId);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      window.scrollTo({
+        top: element.offsetTop - 80,
+        behavior: 'smooth'
+      });
     }
   };
 
   return (
-    <div className={`${darkMode ? 'dark' : ''} transition-colors duration-300`}>
-      <div className="bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-gray-100 min-h-screen relative overflow-x-hidden">
-        <AnimatedBackground />
-        
-        <Navbar 
-          activeSection={activeSection}
-          onSectionClick={scrollToSection}
-          darkMode={darkMode}
-          onToggleDarkMode={() => setDarkMode(!darkMode)}
-        />
-        
-        <main className="relative z-10">
-          <Home />
-          <Projects />
-          <Technologies />
+    <div className="noise" style={{ minHeight: '100vh', position: 'relative' }}>
+      {/* Dynamic Background */}
+      <div style={{
+        position: 'fixed', inset: 0, zIndex: -1, background: 'var(--bg-primary)'
+      }} />
+
+      <Navbar
+        activeSection={activeSection}
+        onSectionClick={scrollToSection}
+        darkMode={false}
+        onToggleDarkMode={() => { }}
+      />
+
+      <main>
+        <Home />
+        <div id="story">
           <Experience />
-          <AnimatedBackground />
-          <Contact />
-        </main>
-        
-        <Footer />
-        <FloatingButton onClick={() => scrollToSection('contact')} />
-      </div>
+        </div>
+        <Projects />
+        <Technologies />
+        <Contact />
+      </main>
+
+      <Footer />
+
+      <style>{`
+        /* Smooth transitions for sections */
+        section {
+          transition: opacity 0.6s ease;
+        }
+      `}</style>
     </div>
   );
 }

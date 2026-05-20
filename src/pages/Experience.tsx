@@ -1,5 +1,5 @@
 import React, { useLayoutEffect, useRef } from 'react';
-import { Calendar, MapPin, Award, Users, ChevronRight, Briefcase } from 'lucide-react';
+import { Calendar, MapPin, Award, Users, ChevronRight, Briefcase, History, Compass } from 'lucide-react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
@@ -24,7 +24,7 @@ const Experience: React.FC = () => {
         'Handled deployment optimization and production-level AI system integration'
       ],
       technologies: ['Multimodal AI', 'OpenCV', 'FastAPI', 'Flask', 'Vector Retrieval'],
-      gradient: 'from-orange-500 to-rose-600',
+      color: '#C9A96E',
     },
     {
       title: 'AI Systems Engineer',
@@ -40,7 +40,7 @@ const Experience: React.FC = () => {
         'Handled end-to-end deployment, monitoring, and performance optimization'
       ],
       technologies: ['Agentic AI', 'RAG', 'FastAPI', 'LangChain', 'Docker'],
-      gradient: 'from-fuchsia-500 to-purple-600',
+      color: '#8C7B6B',
     },
     {
       title: 'AI Engineer',
@@ -55,7 +55,7 @@ const Experience: React.FC = () => {
         'Optimized model evaluation workflows, reducing iteration time by 30%'
       ],
       technologies: ['Python', 'NumPy', 'FastAPI', 'Docker', 'MLOps'],
-      gradient: 'from-blue-600 to-indigo-600',
+      color: '#1C1917',
     },
     {
       title: 'Automation Intern (AMR)',
@@ -70,7 +70,7 @@ const Experience: React.FC = () => {
         'Resolved complex electrical and mechanical constraints in R&D'
       ],
       technologies: ['C++', 'Arduino', 'IoT', 'Embedded C'],
-      gradient: 'from-cyan-500 to-blue-500',
+      color: '#6B7B8C',
     },
     {
       title: 'AI Project Associate',
@@ -85,7 +85,7 @@ const Experience: React.FC = () => {
         'Engineered core AI strategy for automated agricultural monitoring'
       ],
       technologies: ['AI Strategy', 'MVP Design', 'Robotics'],
-      gradient: 'from-emerald-500 to-teal-500',
+      color: '#C9A96E',
     },
     {
       title: 'Machine Learning Engineer',
@@ -100,7 +100,7 @@ const Experience: React.FC = () => {
         'Visualized complex datasets for stakeholder decision-making'
       ],
       technologies: ['Scikit-learn', 'Pandas', 'Matplotlib'],
-      gradient: 'from-indigo-500 to-purple-600',
+      color: '#44403C',
     },
   ];
 
@@ -109,106 +109,187 @@ const Experience: React.FC = () => {
       const items = gsap.utils.toArray('.exp-item');
 
       items.forEach((item: any, i: number) => {
-        gsap.from(item, {
-          scrollTrigger: {
-            trigger: item,
-            start: 'top 85%',
-            end: 'top 15%',
-            toggleActions: 'play none none reverse',
+        gsap.fromTo(item,
+          {
+            opacity: 0,
+            y: 40,
+            x: i % 2 === 0 ? -30 : 30
           },
-          x: i % 2 === 0 ? -100 : 100,
-          opacity: 0,
-          duration: 1,
-          ease: 'power3.out'
-        });
+          {
+            scrollTrigger: {
+              trigger: item,
+              start: 'top 85%',
+              end: 'top 15%',
+              toggleActions: 'play none none reverse',
+            },
+            opacity: 1,
+            y: 0,
+            x: 0,
+            duration: 1.2,
+            ease: 'power3.out'
+          }
+        );
       });
 
       // Vertical line animation
-      gsap.from('.timeline-line', {
-        scrollTrigger: {
-          trigger: timelineRef.current,
-          start: 'top 70%',
-          end: 'bottom 20%',
-          scrub: true,
-        },
-        scaleY: 0,
-        transformOrigin: 'top center',
-        duration: 2,
-      });
+      gsap.fromTo('.timeline-line',
+        { scaleY: 0 },
+        {
+          scrollTrigger: {
+            trigger: timelineRef.current,
+            start: 'top 70%',
+            end: 'bottom 20%',
+            scrub: 1.5,
+          },
+          scaleY: 1,
+          transformOrigin: 'top center',
+          duration: 2.5,
+          ease: 'none'
+        }
+      );
     }, containerRef);
 
     return () => ctx.revert();
   }, []);
 
   return (
-    <section id="experience" ref={containerRef} className="py-32 relative bg-slate-950 overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-24">
-          <h2 className="text-5xl md:text-7xl font-bold mb-6">
-            <span className="gradient-text">Career Journey</span>
+    <section id="experience" ref={containerRef} className="section-pad relative overflow-hidden">
+      <div className="container-lg">
+
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: '8rem' }}>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: '0.75rem', marginBottom: '1.5rem' }}>
+            <Compass size={18} style={{ color: 'var(--accent-gold)' }} />
+            <span className="text-caption">The Journey</span>
+          </div>
+          <h2 className="text-display" style={{ fontSize: 'clamp(2.5rem, 6vw, 4.5rem)', marginBottom: '2rem' }}>
+            Professional <span style={{ fontStyle: 'italic', color: 'var(--accent-warm)' }} className="font-serif">Track Record</span>.
           </h2>
-          <p className="text-xl text-slate-400 max-w-2xl mx-auto">
-            A timeline of continuous growth and technical leadership in AI and automation.
+          <p className="text-body" style={{ maxWidth: '650px', margin: '0 auto', fontSize: '1.05rem', color: 'var(--text-muted)' }}>
+            A timeline of continuous growth and technical leadership in AI, robotics, and complex automation.
           </p>
         </div>
 
-        <div ref={timelineRef} className="relative">
-          <div className="timeline-line absolute left-8 md:left-1/2 transform md:-translate-x-1/2 h-full w-[2px] bg-gradient-to-b from-blue-500 via-purple-500 to-transparent" />
+        <div ref={timelineRef} style={{ position: 'relative' }}>
+          {/* Central Vertical Line */}
+          <div className="timeline-line" style={{
+            position: 'absolute',
+            left: '32px',
+            top: 0,
+            bottom: 0,
+            width: '2px',
+            background: 'var(--accent-gold)',
+            opacity: 0.2,
+            zIndex: 0
+          }} className="md:left-1/2 transform md:-translate-x-1/2" />
 
-          <div className="space-y-24">
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '6rem' }}>
             {experiences.map((exp, index) => (
               <div
                 key={index}
-                className={`exp-item relative flex items-center gap-12 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
+                className="exp-item"
+                style={{
+                  position: 'relative',
+                  display: 'flex',
+                  alignItems: 'flex-start',
+                  zIndex: 1
+                }}
+                className={`flex gap-8 md:gap-0 ${index % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'}`}
               >
-                <div className="absolute left-8 md:left-1/2 transform -translate-x-1/2 w-4 h-4 rounded-full bg-blue-500 z-10 border-4 border-slate-950 shadow-blue-500/50 shadow-lg" />
+                {/* Timeline Dot */}
+                <div style={{
+                  position: 'absolute',
+                  left: '32px',
+                  width: '12px',
+                  height: '12px',
+                  borderRadius: '50%',
+                  background: 'var(--accent-gold)',
+                  marginTop: '10px',
+                  boxShadow: '0 0 15px var(--accent-gold)'
+                }} className="md:left-1/2 transform md:-translate-x-1/2" />
 
-                <div className={`ml-16 md:ml-0 md:w-[45%] ${index % 2 === 0 ? 'md:text-right' : 'md:text-left'}`}>
-                  <div className="group glass-card rounded-3xl p-8 hover:bg-slate-900/60 transition-all duration-500 hover:border-blue-500/30 overflow-hidden relative">
-                    <div className={`absolute top-0 right-0 p-4 opacity-5 group-hover:opacity-10 transition-opacity`}>
-                      <Briefcase size={80} />
-                    </div>
-
-                    <div className={`inline-flex items-center px-4 py-1 rounded-full text-xs font-bold mb-6 bg-gradient-to-r ${exp.gradient} text-white`}>
+                {/* Content Card */}
+                <div style={{
+                  marginLeft: '64px',
+                }} className="md:ml-0 md:w-[45%] text-left">
+                  <div style={{
+                    background: 'var(--bg-secondary)',
+                    padding: '2.5rem',
+                    borderRadius: '24px',
+                    border: '1px solid var(--border-subtle)',
+                    transition: 'all 300ms ease',
+                    position: 'relative',
+                    overflow: 'hidden'
+                  }} onMouseEnter={e => {
+                    const t = e.currentTarget as HTMLElement;
+                    t.style.borderColor = 'var(--accent-gold)';
+                    t.style.transform = 'translateY(-5px)';
+                    t.style.boxShadow = 'var(--shadow-md)';
+                  }} onMouseLeave={e => {
+                    const t = e.currentTarget as HTMLElement;
+                    t.style.borderColor = 'var(--border-subtle)';
+                    t.style.transform = 'translateY(0)';
+                    t.style.boxShadow = 'none';
+                  }}>
+                    {/* Period Label */}
+                    <div className="pill pill-gold" style={{ marginBottom: '1.5rem', fontSize: '0.7rem' }}>
                       {exp.period}
                     </div>
 
-                    <h3 className="text-2xl font-bold mb-2 text-white group-hover:text-blue-400 transition-colors uppercase tracking-tight">
+                    <h3 className="text-title" style={{ marginBottom: '0.5rem', color: 'var(--text-primary)' }}>
                       {exp.title}
                     </h3>
 
-                    <div className={`flex items-center gap-2 mb-4 text-slate-300 font-semibold ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
-                      <Users size={16} className="text-blue-400" /> {exp.company}
+                    <div style={{
+                      display: 'flex', alignItems: 'center', gap: '0.5rem',
+                      color: 'var(--accent-warm)', fontWeight: 600, fontSize: '0.9rem', marginBottom: '1.25rem'
+                    }}>
+                      <Briefcase size={14} /> {exp.company}
                     </div>
 
-                    <p className="text-slate-400 mb-8 leading-relaxed italic">
+                    <p className="text-body" style={{ fontSize: '0.9rem', color: 'var(--text-muted)', marginBottom: '1.5rem', fontStyle: 'italic' }}>
                       {exp.description}
                     </p>
 
-                    <div className="space-y-3 mb-8">
+                    {/* Achievements */}
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem', marginBottom: '2rem' }}>
                       {exp.achievements.map((ach, i) => (
-                        <div key={i} className={`flex gap-3 text-sm text-slate-400 ${index % 2 === 0 ? 'md:flex-row-reverse md:text-right' : 'md:flex-row'}`}>
-                          <ChevronRight size={14} className="text-blue-500 flex-shrink-0 mt-1" />
+                        <div key={i} style={{ display: 'flex', gap: '0.75rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
+                          <ChevronRight size={14} style={{ color: 'var(--accent-gold)', flexShrink: 0, marginTop: '2px' }} />
                           {ach}
                         </div>
                       ))}
                     </div>
 
-                    <div className={`flex flex-wrap gap-2 ${index % 2 === 0 ? 'md:justify-end' : 'md:justify-start'}`}>
+                    {/* Tech Stack */}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                       {exp.technologies.map((tech, i) => (
-                        <span key={i} className="px-3 py-1 bg-slate-800/50 text-slate-400 rounded-lg text-[10px] font-bold uppercase tracking-wider border border-slate-700/50">
+                        <span key={i} style={{
+                          fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.05em',
+                          textTransform: 'uppercase', color: 'var(--text-faint)',
+                          padding: '0.2rem 0.6rem', borderRadius: '4px', background: 'white',
+                          border: '1px solid var(--border-subtle)'
+                        }}>
                           {tech}
                         </span>
                       ))}
                     </div>
                   </div>
                 </div>
+
+                {/* Empty space for alternate layout */}
                 <div className="hidden md:block w-[45%]" />
               </div>
             ))}
           </div>
         </div>
       </div>
+
+      <style>{`
+        @media (min-width: 768px) {
+          #experience [style*="margin-left: 64px"] { margin-left: 0 !important; }
+        }
+      `}</style>
     </section>
   );
 };

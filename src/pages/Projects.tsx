@@ -1,153 +1,194 @@
 import React from 'react';
-import { ExternalLink, Github, Brain,  Code, Cpu , LineChart,
-  Activity,
-  Camera,
-  Settings,
-  Zap,
-  Workflow} from 'lucide-react';
+import { ExternalLink, Github, Leaf, Droplets, Factory, ShieldAlert, Cpu, BaggageClaim, Search } from 'lucide-react';
 
 const Projects: React.FC = () => {
   const projects = [
     {
-      title: 'AI-Powered Chatbot',
-      description: 'Intelligent conversational AI built with natural language processing and machine learning algorithms.',
-      technologies: ['Python', 'TensorFlow', 'NLTK', 'Flask', 'React'],
-      icon: <Brain className="h-8 w-8" />,
-      gradient: 'from-blue-500 to-cyan-500',
-      github: '#',
+      title: 'AgriGuard: Leaf Disease Detector',
+      description: 'Advanced deep learning-based quality diagnostic system designed to detect plant pathologies from images. Features a customized CNN architecture and seamless IoT edge integration for real-time agricultural monitoring.',
+      technologies: ['TF/Keras', 'Streamlit', 'OpenCV', 'IoT (ESP32)'],
+      stats: ['96% Accuracy', 'Edge Optimzed'],
+      icon: <Leaf size={24} />,
+      color: '#4ADE80',
+      github: 'https://github.com/karthi24-hub/leaf-disease-detector',
       demo: '#',
     },
-   
     {
-  title: '📈 Credit Card Approval Predictor',
-  description: 'A machine learning model that predicts credit card approval decisions based on applicant data and financial history.',
-  technologies: ['Python', 'Scikit-learn', 'Pandas', 'Matplotlib', 'Streamlit'],
-  icon: <LineChart className="h-8 w-8" />,
-  gradient: 'from-green-500 to-emerald-500',
-  github: '#',
-  demo: '#',
-},
-{
-  title: '🧠 Brain Tumor Classification',
-  description: 'A deep learning project using CNNs to classify brain MRI scans into tumor types.',
-  technologies: ['Keras', 'TensorFlow', 'OpenCV', 'CNN', 'Flask'],
-  icon: <Activity className="h-8 w-8" />,
-  gradient: 'from-red-500 to-pink-500',
-  github: '#',
-  demo: '#',
-},
-{
-  title: '🧐 Real-Time Object Detection',
-  description: 'Computer vision app using YOLOv5 to detect and classify multiple objects in real-time using a webcam.',
-  technologies: ['YOLOv5', 'OpenCV', 'PyTorch', 'Streamlit', 'Python'],
-  icon: <Camera className="h-8 w-8" />,
-  gradient: 'from-indigo-500 to-purple-600',
-  github: '#',
-  demo: '#',
-},
+      title: 'Aquashield AI: Contamination Watch',
+      description: 'A multi-layered high-fidelity AI-IoT solution for water safety. Leverages Random Forest Classifiers and Gemini LLM diagnostics to analyze telemetry from hardware sensors across a React dashboard.',
+      technologies: ['FastAPI', 'Scikit-learn', 'Gemini API', 'IoT'],
+      stats: ['Real-time Monitoring', 'LLM Insights'],
+      icon: <Droplets size={24} />,
+      color: '#3B82F6',
+      github: 'https://github.com/karthi24-hub/ai-based-water-contamination-with-IOT-integration',
+      demo: '#',
+    },
     {
-  title: '🧠 AI Workflow Assistant',
-  description: 'An agent-based AI workflow assistant that schedules tasks, handles reminders, and connects apps using n8n.',
-  technologies: ['n8n', 'LangChain', 'OpenAI', 'Python', 'Webhooks'],
-  icon: <Workflow className="h-8 w-8" />,
-  gradient: 'from-blue-500 to-cyan-500',
-  github: '#',
-  demo: '#',
-},
-    
+      title: 'Industrial Defect Detector',
+      description: 'Automated manufacturing quality inspection implementing Vision Transformers (ViT). Features attention-driven active learning and Arduino-driven hardware mechanisms for physical defective part sorting.',
+      technologies: ['PyTorch (ViT)', 'Active Learning', 'Flask', 'Arduino'],
+      stats: ['Attention Mapping', 'Physics-based Sorting'],
+      icon: <Factory size={24} />,
+      color: '#EF4444',
+      github: 'https://github.com/karthi24-hub/Industry-based-defect-detection',
+      demo: '#',
+    },
     {
-      title: '🌿 Leaf Disease Detector',
-      description: 'An AI-powered web application built with Streamlit to detect and classify plant leaf diseases.',
-      technologies: ['React', 'Node.js', 'TensorFlow', 'Stripe', 'Streamlit','Python',],
-      icon: <Code className="h-8 w-8" />,
-      gradient: 'from-pink-500 to-rose-500',
-      github: 'https://github.com/karthi24-hub/leaf-disease-detector',
+      title: 'AI Phishing Shield (BERT)',
+      description: 'State-of-the-art NLP defensive layer combining BERT Transformers and Google Gemini API to analyze and flag malicious URLs and suspicious email content across a premium React interface.',
+      technologies: ['React', 'BERT', 'Gemini API', 'NLP'],
+      stats: ['Transformer Based', 'Gemini Guard'],
+      icon: <ShieldAlert size={24} />,
+      color: '#F97316',
+      github: 'https://github.com/karthi24-hub/antiphising-detction-using-bert-model-with-gemini-ai-',
+      demo: '#',
+    },
+    {
+      title: 'Edge YOLOv8 Detection',
+      description: 'Custom-trained YOLOv8 computer vision module optimized for hyper-fast latency on edge devices. Designed for real-time visual tracking with minimal computational footprint.',
+      technologies: ['YOLOv8', 'PyTorch', 'OpenCV', 'Python'],
+      stats: ['<30ms Latency', 'Custom Trained'],
+      icon: <Search size={24} />,
+      color: '#A855F7',
+      github: 'https://github.com/karthi24-hub/yolo-realtime-detection',
+      demo: '#',
+    },
+    {
+      title: 'Fashion ML Data Pipeline',
+      description: 'Automated batch preprocessing pipeline constructing ML-ready datasets for fashion recommendation systems. Programmatically manages segmentation, cropping, and background removal at scale.',
+      technologies: ['Python', 'OpenCV', 'Pillow', 'Pandas'],
+      stats: ['Batch Processing', 'Automated Segment'],
+      icon: <BaggageClaim size={24} />,
+      color: '#EC4899',
+      github: 'https://github.com/karthi24-hub/fashion-catlog-pipeline',
       demo: '#',
     },
   ];
 
   return (
-    <section id="projects" className="py-20 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-              Featured Projects
-            </span>
+    <section id="projects" className="section-pad">
+      <div className="container-xl">
+        {/* Section Header */}
+        <div style={{ marginBottom: '5rem', position: 'relative' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
+            <span style={{ width: '40px', height: '1px', background: 'var(--accent-gold)' }}></span>
+            <span className="text-caption">GitHub Contributions</span>
+          </div>
+          <h2 className="text-headline" style={{ maxWidth: '600px' }}>
+            Transforming <span style={{ color: 'var(--accent-gold)', fontStyle: 'italic', fontWeight: 400 }} className="font-serif">open-source</span> code into production-grade systems.
           </h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
-            A collection of my latest work in AI, machine learning, and full-stack development
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {/* Project Grid */}
+        <div style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(auto-fill, minmax(360px, 1fr))',
+          gap: '2.5rem'
+        }}>
           {projects.map((project, index) => (
             <div
               key={index}
-              className="group bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 overflow-hidden border border-gray-200 dark:border-gray-700"
+              className="animate-fade-up"
+              style={{
+                animationDelay: `${index * 100}ms`,
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+                background: 'var(--bg-secondary)',
+                borderRadius: '24px',
+                padding: '2rem',
+                border: '1px solid var(--border-subtle)',
+                transition: 'all 400ms var(--ease-out-quart)',
+                position: 'relative',
+                overflow: 'hidden',
+              }}
+              onMouseEnter={(e) => {
+                const target = e.currentTarget as HTMLElement;
+                target.style.transform = 'translateY(-8px)';
+                target.style.boxShadow = 'var(--shadow-lg)';
+                target.style.borderColor = 'var(--border-medium)';
+              }}
+              onMouseLeave={(e) => {
+                const target = e.currentTarget as HTMLElement;
+                target.style.transform = 'translateY(0)';
+                target.style.boxShadow = 'none';
+                target.style.borderColor = 'var(--border-subtle)';
+              }}
             >
-              {/* Project Header */}
-              <div className={`h-2 bg-gradient-to-r ${project.gradient}`} />
-              
-              <div className="p-6">
-                {/* Icon */}
-                <div className={`w-16 h-16 rounded-xl bg-gradient-to-r ${project.gradient} flex items-center justify-center text-white mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                  {project.icon}
-                </div>
+              {/* Project Icon */}
+              <div style={{
+                width: '52px',
+                height: '52px',
+                borderRadius: '14px',
+                background: 'rgba(255,255,255,0.8)',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                color: project.color,
+                marginBottom: '1.5rem',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.03)',
+              }}>
+                {project.icon}
+              </div>
 
-                {/* Title */}
-                <h3 className="text-xl font-bold mb-3 text-gray-900 dark:text-white">
-                  {project.title}
-                </h3>
+              {/* Title & Desc */}
+              <h3 className="text-title" style={{ marginBottom: '1rem' }}>{project.title}</h3>
+              <p className="text-body" style={{ fontSize: '0.94rem', flexGrow: 1, marginBottom: '2rem' }}>
+                {project.description}
+              </p>
 
-                {/* Description */}
-                <p className="text-gray-600 dark:text-gray-400 mb-4 leading-relaxed">
-                  {project.description}
-                </p>
+              {/* Stats / Pills */}
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '2rem' }}>
+                {project.stats.map((stat, i) => (
+                  <span key={i} className="pill" style={{ fontSize: '0.7rem', background: 'white' }}>{stat}</span>
+                ))}
+              </div>
 
-                {/* Technologies */}
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {project.technologies.map((tech, techIndex) => (
-                    <span
-                      key={techIndex}
-                      className="px-3 py-1 bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300 rounded-full text-sm font-medium"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+              {/* Technologies */}
+              <div style={{
+                display: 'flex',
+                flexWrap: 'wrap',
+                gap: '0.5rem',
+                marginBottom: '2rem',
+                paddingTop: '1rem',
+                borderTop: '1px solid var(--border-subtle)'
+              }}>
+                {project.technologies.map((tech, i) => (
+                  <span key={i} style={{
+                    fontSize: '0.75rem',
+                    color: 'var(--text-muted)',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: '0.25rem'
+                  }}>
+                    <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'var(--border-medium)' }}></div>
+                    {tech}
+                  </span>
+                ))}
+              </div>
 
-                {/* Action Buttons */}
-                <div className="flex space-x-3">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center space-x-2 px-4 py-2 bg-gray-100 dark:bg-gray-700 hover:bg-gray-200 dark:hover:bg-gray-600 rounded-lg transition-colors duration-200 flex-1 justify-center"
-                  >
-                    <Github className="h-4 w-4" />
-                    <span className="text-sm font-medium">Code</span>
-                  </a>
-                  <a
-                    href={project.demo}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`flex items-center space-x-2 px-4 py-2 bg-gradient-to-r ${project.gradient} text-white hover:opacity-90 rounded-lg transition-opacity duration-200 flex-1 justify-center`}
-                  >
-                    <ExternalLink className="h-4 w-4" />
-                    <span className="text-sm font-medium">Demo</span>
-                  </a>
-                </div>
+              {/* Links */}
+              <div style={{ display: 'flex', gap: '1rem' }}>
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-ghost"
+                  style={{ padding: '0.5rem 1rem', fontSize: '0.8rem', flex: 1, justifyContent: 'center' }}
+                >
+                  <Github size={14} /> Repository
+                </a>
               </div>
             </div>
           ))}
         </div>
 
-        {/* View More Button */}
-        <div className="text-center mt-12">
-          <button className="px-8 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-xl">
-            View More Projects
-          </button>
+        {/* Engineering Subsection Preview */}
+        <div style={{ marginTop: '8rem', textAlign: 'center' }}>
+          <p className="text-caption" style={{ marginBottom: '1.5rem' }}>Want to see more?</p>
+          <a href="https://github.com/karthi24-hub" target="_blank" rel="noopener noreferrer" className="shimmer-text" style={{ fontSize: '1.1rem', fontWeight: 500, textDecoration: 'none' }}>
+            Visit my full GitHub profile →
+          </a>
         </div>
       </div>
     </section>
